@@ -1,1 +1,98 @@
+<!DOCTYPE html>
+<html lang="danner">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Escala de Dependencia de la IA</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
 
+
+<main class="w">
+
+  <!-- PORTADA -->
+  <header class="card hero" id="cover">
+    <h1>Escala de Dependencia de la IA</h1>
+    <p class="mu">Instrumento psicométrico tipo Likert · 4 dimensiones · 20 ítems</p>
+    <p><b>Instrucciones:</b> lee cada afirmación y marca la opción que mejor describa tu experiencia habitual con herramientas de inteligencia artificial. No hay respuestas correctas ni incorrectas; responde con sinceridad todos los ítems.</p>
+    <div class="leg">
+      <span>1 = Totalmente en desacuerdo</span><span>2 = En desacuerdo</span><span>3 = Neutral</span><span>4 = De acuerdo</span><span>5 = Totalmente de acuerdo</span>
+    </div>
+    <div class="aviso">Uso <b>orientativo y preliminar</b>: este resultado no constituye un diagnóstico. Las respuestas se guardan en este navegador y en el historial privado de los administradores.</div>
+  </header>
+
+  <!-- DATOS DE IDENTIFICACIÓN -->
+  <section class="card">
+    <h2>Datos de identificación</h2>
+    <div class="g2">
+      <div><label class="f" for="nom">Nombre completo *</label><input type="text" id="nom" autocomplete="off"></div>
+      <div><label class="f" for="edad">Edad *</label><input type="number" id="edad" min="10" max="99"></div>
+    </div>
+  </section>
+
+  <!-- PROGRESO -->
+  <div class="prog">
+    <div class="mu" id="pt">0 de 0 respondidas</div>
+    <div class="bar"><i id="pb"></i></div>
+  </div>
+
+  <!-- FORMULARIO (4 dimensiones con casillas) -->
+  <div id="form"></div>
+
+  <section class="card">
+    <button id="bRes">Ver resultados</button>
+    <div class="msg" id="err"></div>
+  </section>
+
+  <section class="card hid" id="res"></section>
+
+  <footer class="sec"><button id="bAut">Acceso administradores</button></footer>
+</main>
+
+<!-- PANEL DE ADMINISTRADORES -->
+<div id="mod">
+  <div class="card modal">
+    <div class="mhead">
+      <h2>Panel de administradores</h2>
+      <button class="s" id="bCerrar">Cerrar</button>
+    </div>
+
+    <!-- Login -->
+    <div id="login">
+      <label class="f" for="adm">Administrador</label>
+      <select id="adm"></select>
+      <label class="f" for="pin">Contraseña</label>
+      <input type="password" id="pin" autocomplete="off">
+      <div class="row"><button id="bEntrar">Entrar</button></div>
+      <div class="msg" id="pinErr"></div>
+      <div class="aviso">En un archivo HTML sin servidor, las claves están en el código: sirven para evitar miradas casuales, no son seguridad real.</div>
+    </div>
+
+    <!-- Panel -->
+    <div id="panel" class="hid">
+      <div class="ptop">
+        <span class="mu" id="who"></span>
+        <div class="row-t">
+          <button class="s" id="bRefrescar">Actualizar</button>
+          <button class="s" id="bExpJson">Exportar JSON</button>
+          <button class="s" id="bExpCsv">Exportar CSV</button>
+          <button class="s" id="bImp">Importar JSON</button>
+          <button class="d" id="bSalir">Salir</button>
+        </div>
+      </div>
+      <nav class="tabs">
+        <button data-tab="resumen" class="on">Resumen</button>
+        <button data-tab="preguntas">Preguntas</button>
+        <button data-tab="historial">Historial</button>
+      </nav>
+      <div id="adminBody"></div>
+      <input type="file" id="fileImp" accept="application/json" class="hid">
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
